@@ -57,7 +57,7 @@ def ap(T,m):
  if K>>f&1:k=k&~(1<<f)|1<<t
  elif cr:k|=1<<t
  return B,W,k,1-sd
-ND=[0];LM=[0];AB=[0];TT={};HS=[0]*2048
+ND=[0];LM=[0];AB=[0];TT={};HS=[0]*2048;KL=[0]*256
 def sr(T,d,a,b,pl,q):
  ND[0]+=1
  if ND[0]>LM[0]:AB[0]=1;return 0
@@ -75,6 +75,7 @@ def sr(T,d,a,b,pl,q):
   if tm and m==tm:v+=99999
   if c:v+=c.bit_count()*100
   if cr:v+=30
+  if m==KL[pl*2]or m==KL[pl*2+1]:v+=90
   return v+HS[sd*1024+f*32+t]
  mv.sort(key=ok,reverse=True);a0=a;bs=-999999;bm=mv[0]
  for m in mv:
@@ -82,7 +83,9 @@ def sr(T,d,a,b,pl,q):
   if AB[0]:return 0
   if sc>bs:bs=sc;bm=m
   if sc>a:a=sc
-  if a>=b:break
+  if a>=b:
+   if not m[2]:HS[sd*1024+m[0]*32+m[1]]+=d*d;KL[pl*2+1]=KL[pl*2];KL[pl*2]=m
+   break
  TT[ky]=(bs,d,3 if bs<=a0 else 2 if bs>=b else 1,bm)
  return bs
 def ix(sq):return (int(sq[1])-1)*4+(ord(sq[0])-97)//2

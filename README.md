@@ -4,7 +4,7 @@
 [![make.fun rank](https://make.fun/badge/tiny-checkers-01-run-20261201/Vins1206/tiny-checkers-01-run-20261201/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 [![make.fun reward](https://make.fun/badge/tiny-checkers-01-run-20261201/Vins1206/tiny-checkers-01-run-20261201/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-A checkers engine in 3,933 bytes of Python 3.13 stdlib: bitboard move
+A checkers engine in 4,063 bytes of Python 3.13 stdlib: bitboard move
 generation (compulsory captures, multi-jumps, crowning ends the move),
 alpha-beta with a transposition table, history ordering and capture
 extension, and the house's material + piece-square evaluation. It plays
